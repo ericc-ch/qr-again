@@ -42,8 +42,7 @@ export function useQR({
     timeoutRef.current = setTimeout(() => {
       try {
         const qrSvg = qrcode(content, {
-          size: 12,
-          unit: 'mm',
+          size: 50,
           ecLevel: errorCorrection,
           margin: 0,
           color: '#000',
