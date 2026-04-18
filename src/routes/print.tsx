@@ -1,6 +1,7 @@
 import { createFileRoute, useSearch } from '@tanstack/react-router'
-import { useEffect, useMemo } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Label } from '../components/Label'
+import { QrErrorBoundary } from '../components/QrErrorBoundary'
 import { calculateGridLayout, getLabelsForPage } from '../lib/labelCalculator'
 import type {
   ColumnMapping,
@@ -61,6 +62,11 @@ function clearStoredCsvData(): void {
 
 function PrintPage() {
   const search = useSearch({ from: '/print' })
+  const [errorCount, setErrorCount] = useState(0)
+
+  const handleQrError = useCallback(() => {
+    setErrorCount((prev) => prev + 1)
+  }, [])
 
   // Parse column mapping from serialized JSON
   const columns: ColumnMapping = useMemo(() => {
@@ -164,6 +170,16 @@ function PrintPage() {
 
   return (
     <main className="print-page">
+      {/* Error summary indicator - only visible on screen, hidden in print */}
+      {errorCount > 0 && (
+        <div className="screen-error-banner">
+          <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            Warning: {errorCount} label{errorCount > 1 ? 's' : ''} failed to
+            generate QR codes. Check your data and try again.
+          </div>
+        </div>
+      )}
+
       {/* Generate pages */}
       {Array.from({ length: pageCount }, (_, pageIndex) => {
         const pageLabels = getLabelsForPage(
@@ -193,11 +209,21 @@ function PrintPage() {
               }}
             >
               {pageLabels.map((label) => (
-                <Label
+                <QrErrorBoundary
                   key={label.id}
-                  data={label}
-                  errorCorrection={errorCorrection}
-                />
+                  onError={handleQrError}
+                  fallback={
+                    <div className="label-box">
+                      <div className="label-content">
+                        <div className="flex h-full w-full items-center justify-center bg-gray-100 text-xs text-gray-500">
+                          QR Error
+                        </div>
+                      </div>
+                    </div>
+                  }
+                >
+                  <Label data={label} errorCorrection={errorCorrection} />
+                </QrErrorBoundary>
               ))}
             </div>
           </div>

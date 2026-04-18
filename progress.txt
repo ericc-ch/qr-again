@@ -3,6 +3,52 @@
 ## Session: 2026-04-18
 
 ### Tasks Completed
+- [x] Phase 7: Add error boundary for QR generation failures
+  - Created `src/components/QrErrorBoundary.tsx` with React class-based Error Boundary
+    - Catches errors during QR code generation and rendering
+    - Displays fallback UI with "QR Error" message in label box format
+    - Optional `onError` callback for error tracking/counting
+    - Optional custom `fallback` prop for custom error UI
+  - Updated `src/routes/print.tsx` to integrate error boundaries
+    - Added `errorCount` state to track failed QR generations
+    - Added `handleQrError` callback that increments error counter
+    - Wrapped each `Label` component with `QrErrorBoundary`
+    - Added screen-only error banner showing count of failed labels
+    - Error banner styled with amber warning colors, hidden in print mode
+  - Added `.screen-error-banner` CSS class to `src/styles.css`
+    - Fixed position at top center of screen
+    - Hidden in print mode via `@media print` rule
+    - Responsive max-width with proper z-index
+
+### Decisions Made
+- Used React class-based Error Boundary (required for error catching in React)
+- Implemented error counter to show summary of failures rather than individual errors
+- Error banner only visible on screen (not in print output) to avoid wasting label space
+- Fallback UI matches label box styling so page layout remains intact even with errors
+- Each label wrapped individually so one failure doesn't block other labels
+- Kept error handling synchronous since QR generation is fast and CPU-bound
+
+### Blockers Encountered
+- None (all checks pass successfully)
+
+### Files Changed
+- `src/components/QrErrorBoundary.tsx` - New Error Boundary component for QR generation
+- `src/routes/print.tsx` - Integrated error boundaries with error counting
+- `src/styles.css` - Added `.screen-error-banner` styles with print-hide rule
+- `plan.md` - Marked "Add error boundary for QR generation failures" as complete
+- `progress.txt` - This file (updated with session log)
+
+### Verification
+- TypeScript type checking passes (`npx tsc --noEmit` - no errors)
+- Prettier formatting passes (all files formatted)
+- ESLint passes (no errors)
+- `pnpm run check` passes successfully
+
+---
+
+## Session: 2026-04-18
+
+### Tasks Completed
 - [x] Phase 5: Print Page Layout (all 7 tasks)
   - Created `src/lib/labelCalculator.ts` with grid calculation logic
     - `calculateGridLayout()` - calculates columns, rows, margins based on gap settings

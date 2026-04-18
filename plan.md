@@ -173,7 +173,7 @@
 - [ ] Test with various CSV sizes (10 rows, 100 rows, 1000 rows)
 - [ ] Ensure proper handling of empty/null values in columns
 - [ ] Add loading states for QR generation
-- [ ] Add error boundary for QR generation failures
+- [x] Add error boundary for QR generation failures
 
 ## 6. UI/UX Specifications
 
