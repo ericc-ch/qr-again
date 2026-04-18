@@ -130,9 +130,9 @@
 ### Phase 2: CSV Upload & Parsing
 
 - [x] Create file upload component with drag-and-drop support
-- [ ] Implement CSV parsing with `papaparse` (comma delimiter only)
-- [ ] Store parsed data in component state (array of objects)
-- [ ] Handle parsing errors with user-friendly messages
+- [x] Implement CSV parsing with `papaparse` (comma delimiter only)
+- [x] Store parsed data in component state (array of objects)
+- [x] Handle parsing errors with user-friendly messages
 
 ### Phase 3: Column Mapping UI
 

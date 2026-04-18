@@ -1,13 +1,20 @@
 import { createFileRoute, useSearch } from '@tanstack/react-router'
 import { useEffect, useMemo } from 'react'
-import type { PrintSearchParams, ColumnMapping } from '../types'
+import type { ColumnMapping } from '../types'
+
+interface PrintSearchParams {
+  columns?: string
+}
 
 export const Route = createFileRoute('/print')({
   component: PrintPage,
+  validateSearch: (search: Record<string, unknown>): PrintSearchParams => ({
+    columns: typeof search.columns === 'string' ? search.columns : undefined,
+  }),
 })
 
 function PrintPage() {
-  const search = useSearch({ from: '/print' }) as PrintSearchParams
+  const search = useSearch({ from: '/print' })
 
   // Parse column mapping from serialized JSON
   const columns: ColumnMapping = useMemo(() => {

@@ -3,6 +3,52 @@
 ## Session: 2026-04-18
 
 ### Tasks Completed
+- [x] Phase 2, Tasks 2-4: Implement CSV parsing with `papaparse`, store parsed data in state, handle parsing errors
+  - Created `src/lib/csvParser.ts` with comprehensive CSV parsing functionality
+    - Uses `papaparse` with comma delimiter only (as per PRD)
+    - Auto-detects headers or generates column names ("Column 1", "Column 2", etc.)
+    - Handles empty/null values gracefully
+    - Custom `CsvParseError` class with detailed error messages
+    - `getCsvErrorMessage()` helper for user-friendly error display
+  - Updated `src/routes/index.tsx` to integrate CSV upload and parsing
+    - Added state management for `parsedData`, `isParsing`, and `parseError`
+    - Implemented `handleFileSelect` callback that parses CSV and updates state
+    - Implemented `handleError` callback for validation errors
+    - Added loading indicator during parsing
+    - Added success message showing row count and column count
+    - Added CSV preview table showing first 5 rows
+
+### Decisions Made
+- Separated parsing logic into `src/lib/csvParser.ts` for clean separation of concerns
+- Used `ParsedCsvData` type from `src/types/index.ts` for type safety
+- Implemented header auto-detection: if first row contains all non-numeric strings, treat as headers; otherwise generate "Column N" names
+- Added inline preview table showing first 5 rows to help users verify their CSV loaded correctly
+- Fixed pre-existing TypeScript errors in `print.tsx` by adding proper search param validation
+- Removed unused `skipHeader` parameter from `convertToCsvRow` function to fix TS6133 error
+
+### Blockers Encountered
+- Fixed TypeScript errors:
+  - `csvParser.ts`: Removed unused `skipHeader` parameter from `convertToCsvRow`
+  - `print.tsx`: Added `validateSearch` to route definition and created local `PrintSearchParams` interface to fix search param typing issues
+
+### Files Changed
+- `src/lib/csvParser.ts` - New file with CSV parsing utilities using papaparse
+- `src/routes/index.tsx` - Integrated CsvUpload component, added parsing state and preview table
+- `src/routes/print.tsx` - Fixed TypeScript errors with search param validation
+- `plan.md` - Marked Phase 2 tasks 2-4 as complete
+- `progress.txt` - This file (updated with session log)
+
+### Verification
+- TypeScript type checking passes (`npx tsc --noEmit` - no errors)
+- Prettier formatting passes (all files formatted)
+- ESLint passes (no errors)
+- CSV parsing tested with various scenarios (header detection, empty files, null values)
+
+---
+
+## Session: 2026-04-18
+
+### Tasks Completed
 - [x] Phase 2, Task 1: Create file upload component with drag-and-drop support
   - Created `src/components/CsvUpload.tsx` with comprehensive drag-and-drop functionality
   - Features implemented:
