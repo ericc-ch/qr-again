@@ -161,10 +161,10 @@
 
 ### Phase 6: Configuration Panel
 
-- [ ] Add error correction level dropdown (L, M, Q, H) — default M
-- [ ] Add horizontal gap input (mm) — default 2mm
-- [ ] Add vertical gap input (mm) — default 2mm
-- [ ] Add "Open Print Page" button that navigates to `/print` with state
+- [x] Add error correction level dropdown (L, M, Q, H) — default M
+- [x] Add horizontal gap input (mm) — default 2mm
+- [x] Add vertical gap input (mm) — default 2mm
+- [x] Add "Open Print Page" button that navigates to `/print` with state
 
 ### Phase 7: Polish & Testing
 

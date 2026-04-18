@@ -25,6 +25,10 @@ function App() {
     botColumn: null,
   })
   const [skipHeader, setSkipHeader] = useState(true)
+  const [errorCorrection, setErrorCorrection] =
+    useState<LabelConfig['errorCorrection']>('M')
+  const [hGap, setHGap] = useState(2)
+  const [vGap, setVGap] = useState(2)
 
   const handleFileSelect = useCallback(async (file: File) => {
     setIsParsing(true)
@@ -73,9 +77,9 @@ function App() {
     const config: LabelConfig = {
       columns: columnMapping,
       skipHeader,
-      errorCorrection: 'M',
-      hGap: 2,
-      vGap: 2,
+      errorCorrection,
+      hGap,
+      vGap,
     }
 
     navigate({
@@ -88,7 +92,16 @@ function App() {
         vGap: config.vGap,
       },
     })
-  }, [columnMapping, skipHeader, isMappingComplete, parsedData, navigate])
+  }, [
+    columnMapping,
+    skipHeader,
+    isMappingComplete,
+    parsedData,
+    navigate,
+    errorCorrection,
+    hGap,
+    vGap,
+  ])
 
   return (
     <main className="page-wrap px-4 pb-8 pt-14">
@@ -201,6 +214,92 @@ function App() {
             onSkipHeaderChange={setSkipHeader}
           />
 
+          <div className="mt-6 border-t border-[var(--line)] pt-6">
+            <h3 className="mb-4 text-sm font-semibold text-[var(--sea-ink)]">
+              Label Configuration
+            </h3>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div className="space-y-2">
+                <label
+                  htmlFor="error-correction"
+                  className="block text-sm font-medium text-[var(--sea-ink)]"
+                >
+                  QR Error Correction
+                </label>
+                <div className="relative">
+                  <select
+                    id="error-correction"
+                    value={errorCorrection}
+                    onChange={(e) =>
+                      setErrorCorrection(
+                        e.target.value as LabelConfig['errorCorrection'],
+                      )
+                    }
+                    className="w-full appearance-none rounded-lg border border-[var(--line)] bg-[var(--input-bg)] px-3 py-2 pr-10 text-sm text-[var(--sea-ink)] focus:border-[var(--lagoon-deep)] focus:outline-none focus:ring-2 focus:ring-[var(--lagoon-deep)]/20"
+                  >
+                    <option value="L">Low (~7%)</option>
+                    <option value="M">Medium (~15%)</option>
+                    <option value="Q">Quartile (~25%)</option>
+                    <option value="H">High (~30%)</option>
+                  </select>
+                  <svg
+                    className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--sea-ink-soft)]"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="h-gap"
+                  className="block text-sm font-medium text-[var(--sea-ink)]"
+                >
+                  Horizontal Gap (mm)
+                </label>
+                <input
+                  id="h-gap"
+                  type="number"
+                  min={0}
+                  max={20}
+                  value={hGap}
+                  onChange={(e) =>
+                    setHGap(Math.max(0, Math.min(20, Number(e.target.value))))
+                  }
+                  className="w-full rounded-lg border border-[var(--line)] bg-[var(--input-bg)] px-3 py-2 text-sm text-[var(--sea-ink)] focus:border-[var(--lagoon-deep)] focus:outline-none focus:ring-2 focus:ring-[var(--lagoon-deep)]/20"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="v-gap"
+                  className="block text-sm font-medium text-[var(--sea-ink)]"
+                >
+                  Vertical Gap (mm)
+                </label>
+                <input
+                  id="v-gap"
+                  type="number"
+                  min={0}
+                  max={20}
+                  value={vGap}
+                  onChange={(e) =>
+                    setVGap(Math.max(0, Math.min(20, Number(e.target.value))))
+                  }
+                  className="w-full rounded-lg border border-[var(--line)] bg-[var(--input-bg)] px-3 py-2 text-sm text-[var(--sea-ink)] focus:border-[var(--lagoon-deep)] focus:outline-none focus:ring-2 focus:ring-[var(--lagoon-deep)]/20"
+                />
+              </div>
+            </div>
+          </div>
+
           {isMappingComplete && previewRow && (
             <div className="mt-6 border-t border-[var(--line)] pt-6">
               <h3 className="mb-3 text-sm font-semibold text-[var(--sea-ink)]">
@@ -210,7 +309,7 @@ function App() {
                 <LabelPreview
                   row={previewRow}
                   mapping={columnMapping}
-                  errorCorrection="M"
+                  errorCorrection={errorCorrection}
                 />
               </div>
               <p className="mt-2 text-center text-xs text-[var(--sea-ink-soft)]">
