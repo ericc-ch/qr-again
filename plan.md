@@ -123,7 +123,7 @@
 ### Phase 1: Core Infrastructure
 
 - [x] Install dependencies: `papaparse` and its TypeScript types
-- [ ] Add Swiss 721 BT font file to project and configure `@font-face` in CSS
+- [x] Add Swiss 721 BT font file to project and configure `@font-face` in CSS
 - [ ] Set up `/print` route file (`src/routes/print.tsx`)
 - [ ] Create types/interfaces for CSV data and configuration state
 

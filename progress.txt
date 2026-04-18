@@ -33,3 +33,33 @@ Next: Begin working on first task.
 ### Verification
 - TypeScript type checking passes (`npx tsc --noEmit` - no errors)
 - Dependencies confirmed in package.json
+
+---
+
+## Session: 2026-04-18
+
+### Tasks Completed
+- [x] Phase 1, Task 2: Add Swiss 721 BT font file to project and configure `@font-face` in CSS
+  - Font file already existed at `public/Swiss 721 BT.ttf`
+  - Added `@font-face` declaration in `src/styles.css` with proper format and font-display
+  - Added `--font-label` CSS variable in `@theme inline` block for Tailwind v4 theming
+  - Added `.font-label` utility class for direct usage
+
+### Decisions Made
+- Used `font-display: swap` for better loading performance (font will swap when loaded)
+- Added fallback fonts (Manrope, system-ui) in case Swiss 721 BT fails to load
+- Named the font-family 'Swiss 721 BT' exactly matching the font file name for clarity
+- Created both CSS variable (--font-label) and utility class (.font-label) for flexibility
+
+### Blockers Encountered
+- None
+
+### Files Changed
+- `src/styles.css` - Added @font-face declaration, --font-label variable, and .font-label utility class
+- `plan.md` - Marked Phase 1, Task 2 as complete
+- `progress.txt` - This file (updated with session log)
+
+### Verification
+- TypeScript type checking passes (`npx tsc --noEmit` - no errors)
+- Prettier formatting passes (styles.css formatted correctly)
+- Font file confirmed at public/Swiss 721 BT.ttf

@@ -4,6 +4,15 @@
 
 @import 'tw-animate-css';
 
+/* Swiss 721 BT font for QR label printing */
+@font-face {
+  font-family: 'Swiss 721 BT';
+  src: url('/Swiss 721 BT.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -119,6 +128,7 @@
 
 @theme inline {
   --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-label: 'Swiss 721 BT', 'Manrope', ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -264,6 +274,10 @@ pre code {
 
 .display-title {
   font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-label {
+  font-family: 'Swiss 721 BT', 'Manrope', ui-sans-serif, system-ui, sans-serif;
 }
 
 .island-shell {
