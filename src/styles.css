@@ -414,7 +414,7 @@ a {
   box-sizing: border-box;
 }
 
-/* Individual label container - 33mm × 15mm landscape */
+/* Label base styles using physical mm units for both print and preview */
 .label-box {
   width: 33mm;
   height: 15mm;
@@ -426,48 +426,56 @@ a {
   page-break-inside: avoid;
 }
 
-/* Label content wrapper - QR left, text right, all centered */
 .label-content {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 2mm;
+  justify-content: flex-start;
+  gap: 1mm;
   width: 100%;
   height: 100%;
   padding: 1mm;
 }
 
-/* QR code in label - fills 100% height, maintains square aspect ratio */
 .label-qr {
   height: 100%;
   aspect-ratio: 1 / 1;
   flex-shrink: 0;
 }
 
-/* Text lines in label */
+.label-qr svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .label-text {
   display: flex;
   flex-direction: column;
   justify-content: center;
   font-family: 'Swiss 721 BT', 'Manrope', ui-sans-serif, system-ui, sans-serif;
-  font-size: 8pt;
-  line-height: 1.2;
+  font-size: 6pt;
+  font-weight: 600;
+  line-height: 1;
   text-align: left;
   overflow: hidden;
+  color: #000;
 }
 
 .label-text-line {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 16mm;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  line-height: 1.3;
 }
 
-/* QR SVG should fill its container */
-.label-qr svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+/* Preview wrapper - scales physical mm units for screen display
+   33mm at 96 DPI = ~125px, scaled 2x for better visibility = 250px
+   This makes the preview larger on screen while maintaining proportions */
+.label-preview-wrapper {
+  display: inline-block;
+  transform-origin: center;
+  border: 1px solid #d1d5db;
+  background: white;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 /* ============================================
@@ -523,6 +531,7 @@ a {
   .label-box {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
+    border: 0.25pt solid #999;
   }
 
   /* Force exact dimensions */
