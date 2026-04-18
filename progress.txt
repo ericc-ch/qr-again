@@ -1,3 +1,44 @@
+---
+
+## Session: 2026-04-18
+
+### Tasks Completed
+- [x] Phase 2, Task 1: Create file upload component with drag-and-drop support
+  - Created `src/components/CsvUpload.tsx` with comprehensive drag-and-drop functionality
+  - Features implemented:
+    - Visual drag-and-drop zone with hover state feedback
+    - Click-to-browse file selection via hidden file input
+    - File validation (only .csv files accepted)
+    - Single file restriction (prevents multiple file drops)
+    - Visual feedback for different states (idle, dragging, success, error)
+    - Clear/reset button to remove selected file
+    - Accessible keyboard navigation (Enter/Space to activate)
+    - Error handling with user-friendly messages
+  - Used `lucide-react` for icons (Upload, FileWarning, X)
+
+### Decisions Made
+- Kept the component focused on file selection only (parsing handled separately)
+- Used callback pattern (`onFileSelect`, `onError`) for clean separation of concerns
+- Implemented visual state indicators (green for success, red for error, blue for active)
+- Added clear button as secondary action within the component for better UX
+- Used Tailwind CSS for styling with project design tokens
+
+### Blockers Encountered
+- None (ESLint pre-existing issue continues but doesn't block development)
+
+### Files Changed
+- `src/components/CsvUpload.tsx` - New file with drag-and-drop upload component
+- `plan.md` - Marked Phase 2, Task 1 as complete
+- `progress.txt` - This file (updated with session log)
+
+### Verification
+- TypeScript type checking passes (`npx tsc --noEmit` - no errors)
+- Prettier formatting passes (file formatted correctly)
+- Component exports properly typed interface `CsvUploadProps`
+- Uses `lucide-react` icons already available in the project
+
+---
+
 Project initialized with Ralph workflow.
 
 - Created `plan.md` - project plan and tasks

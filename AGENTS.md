@@ -1,8 +1,13 @@
 Use pnpm as package manager.
 
-Run `pnpm run check` after completing a task.
+Run `pnpm run check` after completing a task. (read `package.json`)
 
-# References Directory
+## Code Style
+
+- Do not write extranous comments.
+- Prefer inferred types instead of writing explicit types.
+
+## References Directory
 
 The `.references/` directory contains shallow clones of important external repositories.
 Never make any changes in this directory, it is ignored by git and meant as reference only.

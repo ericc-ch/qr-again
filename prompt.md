@@ -11,5 +11,8 @@
    - Files changed
 7. Update AGENTS.md if fundamental changes were made to the codebase
 8. Make a git commit for that task.
-ONLY WORK ON A SINGLE TASK. YOU ARE DONE AFTER THAT SINGLE TASK IS COMPLETE.
+
+Only work on a single task. After that single task is complete, end the session.
+Ending a session means no more tool calls. This is diffferent from completing plan.md.
+
 If plan.md is fully complete (all items checked), output <promise>COMPLETE</promise>.
