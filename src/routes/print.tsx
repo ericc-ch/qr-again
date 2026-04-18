@@ -1,7 +1,6 @@
 import { createFileRoute, useSearch } from '@tanstack/react-router'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Label } from '../components/Label'
-import { QrErrorBoundary } from '../components/QrErrorBoundary'
 import { calculateGridLayout, getLabelsForPage } from '../lib/labelCalculator'
 import { getDisplayText, getQrContent } from '../lib/valueUtils'
 import type {
@@ -216,21 +215,12 @@ function PrintPage() {
               }}
             >
               {pageLabels.map((label) => (
-                <QrErrorBoundary
+                <Label
                   key={label.id}
+                  data={label}
+                  errorCorrection={errorCorrection}
                   onError={handleQrError}
-                  fallback={
-                    <div className="label-box">
-                      <div className="label-content">
-                        <div className="flex h-full w-full items-center justify-center bg-gray-100 text-xs text-gray-500">
-                          QR Error
-                        </div>
-                      </div>
-                    </div>
-                  }
-                >
-                  <Label data={label} errorCorrection={errorCorrection} />
-                </QrErrorBoundary>
+                />
               ))}
             </div>
           </div>

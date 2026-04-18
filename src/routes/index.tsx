@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState, useCallback, useMemo } from 'react'
 import CsvUpload from '../components/CsvUpload'
 import ColumnMapper from '../components/ColumnMapper'
-import LabelPreview from '../components/LabelPreview'
+import { LabelPreview } from '../components/Label'
 import { parseCsvFile, getCsvErrorMessage } from '../lib/csvParser'
 import type {
   ParsedCsvData,
