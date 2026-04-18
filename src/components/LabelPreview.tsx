@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
-import { qrcode } from 'etiket'
+import { useQR } from '../hooks/useQR'
+import { getDisplayText, getQrContent } from '../lib/valueUtils'
 import type { CsvRow, ColumnMapping, QrErrorCorrectionLevel } from '../types'
 
 // Convert mm to pixels at 96 DPI (CSS standard)
@@ -23,30 +24,24 @@ export function LabelPreview({
 }: LabelPreviewComponentProps) {
   const labelData = useMemo(() => {
     return {
-      qrContent: mapping.qrColumn ? row[mapping.qrColumn] || '' : '',
-      topText: mapping.topColumn ? row[mapping.topColumn] || '' : '',
-      midText: mapping.midColumn ? row[mapping.midColumn] || '' : '',
-      botText: mapping.botColumn ? row[mapping.botColumn] || '' : '',
+      qrContent: mapping.qrColumn ? getQrContent(row[mapping.qrColumn]) : '',
+      topText: mapping.topColumn
+        ? getDisplayText(row[mapping.topColumn])
+        : '\u00A0',
+      midText: mapping.midColumn
+        ? getDisplayText(row[mapping.midColumn])
+        : '\u00A0',
+      botText: mapping.botColumn
+        ? getDisplayText(row[mapping.botColumn])
+        : '\u00A0',
       id: 'preview',
     }
   }, [row, mapping])
 
-  const qrSvg = useMemo(() => {
-    if (!labelData.qrContent) return ''
-    try {
-      return qrcode(labelData.qrContent, {
-        size: QR_SIZE_MM,
-        unit: 'mm',
-        ecLevel: errorCorrection,
-        margin: 0,
-        color: '#000',
-        background: '#fff',
-        dotType: 'square',
-      })
-    } catch {
-      return ''
-    }
-  }, [labelData.qrContent, errorCorrection])
+  const { svg: qrSvg, isLoading } = useQR({
+    content: labelData.qrContent,
+    errorCorrection,
+  })
 
   const labelWidthPx = LABEL_WIDTH_MM * MM_TO_PX
   const labelHeightPx = LABEL_HEIGHT_MM * MM_TO_PX
@@ -68,9 +63,12 @@ export function LabelPreview({
             width: `${qrSizePx}px`,
             height: `${qrSizePx}px`,
           }}
-          dangerouslySetInnerHTML={qrSvg ? { __html: qrSvg } : undefined}
         >
-          {!qrSvg && (
+          {isLoading ? (
+            <div className="h-full w-full animate-pulse rounded bg-gray-200" />
+          ) : qrSvg ? (
+            <div dangerouslySetInnerHTML={{ __html: qrSvg }} />
+          ) : (
             <div className="flex h-full w-full items-center justify-center bg-gray-100 text-xs text-gray-400">
               No QR
             </div>
@@ -80,13 +78,13 @@ export function LabelPreview({
         {/* Text Lines */}
         <div className="flex min-w-0 flex-1 flex-col justify-center overflow-hidden">
           <div className="truncate text-[8px] font-medium leading-tight text-[var(--sea-ink)]">
-            {labelData.topText || '\u00A0'}
+            {labelData.topText}
           </div>
           <div className="truncate text-[8px] font-medium leading-tight text-[var(--sea-ink)]">
-            {labelData.midText || '\u00A0'}
+            {labelData.midText}
           </div>
           <div className="truncate text-[8px] font-medium leading-tight text-[var(--sea-ink)]">
-            {labelData.botText || '\u00A0'}
+            {labelData.botText}
           </div>
         </div>
       </div>

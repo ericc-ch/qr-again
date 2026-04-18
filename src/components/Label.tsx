@@ -1,5 +1,5 @@
-import { useMemo } from 'react'
-import { qrcode } from 'etiket'
+import { useQR } from '../hooks/useQR'
+import { getDisplayText, getQrContent } from '../lib/valueUtils'
 import type { LabelData, QrErrorCorrectionLevel } from '../types'
 
 interface LabelProps {
@@ -20,32 +20,22 @@ interface LabelProps {
  * using the etiket library and renders it alongside text lines.
  */
 export function Label({ data, errorCorrection = 'M' }: LabelProps) {
-  const qrSvg = useMemo(() => {
-    if (!data.qrContent) return ''
-    try {
-      return qrcode(data.qrContent, {
-        size: 12,
-        unit: 'mm',
-        ecLevel: errorCorrection,
-        margin: 0,
-        color: '#000',
-        background: '#fff',
-        dotType: 'square',
-      })
-    } catch {
-      return ''
-    }
-  }, [data.qrContent, errorCorrection])
+  const normalizedQrContent = getQrContent(data.qrContent)
+  const { svg: qrSvg, isLoading } = useQR({
+    content: normalizedQrContent,
+    errorCorrection,
+  })
 
   return (
     <div className="label-box">
       <div className="label-content">
         {/* QR Code - 12mm × 12mm */}
-        <div
-          className="label-qr"
-          dangerouslySetInnerHTML={qrSvg ? { __html: qrSvg } : undefined}
-        >
-          {!qrSvg && (
+        <div className="label-qr">
+          {isLoading ? (
+            <div className="h-full w-full animate-pulse bg-gray-200" />
+          ) : qrSvg ? (
+            <div dangerouslySetInnerHTML={{ __html: qrSvg }} />
+          ) : (
             <div className="flex h-full w-full items-center justify-center bg-gray-100 text-xs text-gray-400">
               No QR
             </div>
@@ -54,9 +44,9 @@ export function Label({ data, errorCorrection = 'M' }: LabelProps) {
 
         {/* Text Lines */}
         <div className="label-text">
-          <div className="label-text-line">{data.topText || '\u00A0'}</div>
-          <div className="label-text-line">{data.midText || '\u00A0'}</div>
-          <div className="label-text-line">{data.botText || '\u00A0'}</div>
+          <div className="label-text-line">{getDisplayText(data.topText)}</div>
+          <div className="label-text-line">{getDisplayText(data.midText)}</div>
+          <div className="label-text-line">{getDisplayText(data.botText)}</div>
         </div>
       </div>
     </div>

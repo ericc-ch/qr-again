@@ -3,6 +3,55 @@
 ## Session: 2026-04-18
 
 ### Tasks Completed
+- [x] Phase 7: Ensure proper handling of empty/null values in columns
+  - Created `src/lib/valueUtils.ts` with centralized value normalization utilities
+    - `normalizeCellValue()` - converts any value to trimmed string, handles null/undefined
+    - `isEmptyValue()` - checks if value is effectively empty (null, undefined, whitespace-only)
+    - `getDisplayText()` - returns text or non-breaking space for layout preservation
+    - `getQrContent()` - returns normalized QR content string
+  - Updated `src/lib/csvParser.ts` to use `normalizeCellValue()` for consistent parsing
+  - Updated `src/components/Label.tsx` to use `getDisplayText()` and `getQrContent()`
+  - Updated `src/components/LabelPreview.tsx` to use utility functions
+  - Updated `src/routes/print.tsx` to use utility functions for label data mapping
+  - Created comprehensive test suite in `src/lib/__tests__/valueUtils.test.ts` (28 tests)
+    - Tests for null, undefined, empty strings, whitespace-only values
+    - Tests for numbers (including zero), booleans, special characters
+    - Tests for display text with non-breaking space fallback
+    - Tests for QR content normalization
+
+### Decisions Made
+- Created centralized utility module to ensure consistent empty/null handling across all components
+- Whitespace-only strings (including tabs, newlines) are treated as empty
+- Non-breaking space (\u00A0) used for empty text lines to preserve label layout
+- Zero (0) is preserved as valid content (not treated as empty)
+- All CSV values are trimmed during parsing to handle Excel/Sheets exports with extra spaces
+- Used double equals (`== null`) to catch both null and undefined in one check
+
+### Blockers Encountered
+- None (all checks pass successfully)
+
+### Files Changed
+- `src/lib/valueUtils.ts` - New utility module for value normalization
+- `src/lib/__tests__/valueUtils.test.ts` - New comprehensive test suite (28 tests)
+- `src/lib/csvParser.ts` - Updated to use `normalizeCellValue()`
+- `src/components/Label.tsx` - Updated to use `getDisplayText()` and `getQrContent()`
+- `src/components/LabelPreview.tsx` - Updated to use utility functions
+- `src/routes/print.tsx` - Updated label data mapping to use utility functions
+- `plan.md` - Marked "Ensure proper handling of empty/null values" as complete
+- `progress.txt` - This file (updated with session log)
+
+### Verification
+- TypeScript type checking passes (`npx tsc --noEmit` - no errors)
+- Prettier formatting passes (all files formatted)
+- ESLint passes (no errors)
+- Unit tests pass (28 tests in `src/lib/__tests__/valueUtils.test.ts`)
+- `pnpm run check` passes successfully
+
+---
+
+## Session: 2026-04-18
+
+### Tasks Completed
 - [x] Phase 7: Add error boundary for QR generation failures
   - Created `src/components/QrErrorBoundary.tsx` with React class-based Error Boundary
     - Catches errors during QR code generation and rendering

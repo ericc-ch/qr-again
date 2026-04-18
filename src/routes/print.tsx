@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Label } from '../components/Label'
 import { QrErrorBoundary } from '../components/QrErrorBoundary'
 import { calculateGridLayout, getLabelsForPage } from '../lib/labelCalculator'
+import { getDisplayText, getQrContent } from '../lib/valueUtils'
 import type {
   ColumnMapping,
   CsvRow,
@@ -105,10 +106,16 @@ function PrintPage() {
 
     return csvRows.map((row, index) => ({
       id: `label-${index}`,
-      qrContent: row[columns.qrColumn!] || '',
-      topText: columns.topColumn ? row[columns.topColumn] || '' : '',
-      midText: columns.midColumn ? row[columns.midColumn] || '' : '',
-      botText: columns.botColumn ? row[columns.botColumn] || '' : '',
+      qrContent: getQrContent(row[columns.qrColumn!]),
+      topText: columns.topColumn
+        ? getDisplayText(row[columns.topColumn])
+        : '\u00A0',
+      midText: columns.midColumn
+        ? getDisplayText(row[columns.midColumn])
+        : '\u00A0',
+      botText: columns.botColumn
+        ? getDisplayText(row[columns.botColumn])
+        : '\u00A0',
     }))
   }, [csvRows, columns])
 

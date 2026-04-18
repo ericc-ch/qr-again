@@ -1,5 +1,6 @@
 import Papa from 'papaparse'
 import type { ParsedCsvData, CsvRow } from '../types'
+import { normalizeCellValue } from './valueUtils'
 
 /**
  * Error thrown when CSV parsing fails.
@@ -56,8 +57,7 @@ function convertToCsvRow(data: unknown[], headers: string[]): CsvRow {
 
   headers.forEach((header, index) => {
     const value = data[index]
-    // Convert null/undefined to empty string, otherwise stringify
-    row[header] = value == null ? '' : String(value)
+    row[header] = normalizeCellValue(value)
   })
 
   return row
