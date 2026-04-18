@@ -151,13 +151,13 @@
 
 ### Phase 5: Print Page Layout
 
-- [ ] Create A4 container element (210mm × 297mm) with proper `@media print` CSS
-- [ ] Implement grid calculation logic for columns/rows based on gap settings
-- [ ] Build `Label` component for consistent rendering (reuse preview styles)
-- [ ] Ensure each label has **content auto-centered** (same as preview)
-- [ ] Map through all CSV rows and render labels in grid layout
-- [ ] Add page break logic if rows exceed single A4 capacity (multiple pages)
-- [ ] Auto-trigger `window.print()` on page mount with 500ms delay
+- [x] Create A4 container element (210mm × 297mm) with proper `@media print` CSS
+- [x] Implement grid calculation logic for columns/rows based on gap settings
+- [x] Build `Label` component for consistent rendering (reuse preview styles)
+- [x] Ensure each label has **content auto-centered** (same as preview)
+- [x] Map through all CSV rows and render labels in grid layout
+- [x] Add page break logic if rows exceed single A4 capacity (multiple pages)
+- [x] Auto-trigger `window.print()` on page mount with 500ms delay
 
 ### Phase 6: Configuration Panel
 

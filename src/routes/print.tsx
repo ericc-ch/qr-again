@@ -1,6 +1,13 @@
 import { createFileRoute, useSearch } from '@tanstack/react-router'
 import { useEffect, useMemo } from 'react'
-import type { ColumnMapping, QrErrorCorrectionLevel } from '../types'
+import { Label } from '../components/Label'
+import { calculateGridLayout, getLabelsForPage } from '../lib/labelCalculator'
+import type {
+  ColumnMapping,
+  CsvRow,
+  QrErrorCorrectionLevel,
+  LabelData,
+} from '../types'
 
 interface PrintSearchParams {
   columns?: string
@@ -9,6 +16,12 @@ interface PrintSearchParams {
   hGap?: number
   vGap?: number
 }
+
+/**
+ * Storage key for CSV data in sessionStorage.
+ * Data is stored here before navigating to the print page.
+ */
+const CSV_STORAGE_KEY = 'qr-generator-csv-data'
 
 export const Route = createFileRoute('/print')({
   component: PrintPage,
@@ -25,6 +38,26 @@ export const Route = createFileRoute('/print')({
     vGap: typeof search.vGap === 'number' ? search.vGap : undefined,
   }),
 })
+
+/**
+ * Retrieves CSV data from sessionStorage.
+ */
+function getStoredCsvData(): CsvRow[] | null {
+  try {
+    const data = sessionStorage.getItem(CSV_STORAGE_KEY)
+    if (!data) return null
+    return JSON.parse(data) as CsvRow[]
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Clears CSV data from sessionStorage.
+ */
+function clearStoredCsvData(): void {
+  sessionStorage.removeItem(CSV_STORAGE_KEY)
+}
 
 function PrintPage() {
   const search = useSearch({ from: '/print' })
@@ -46,6 +79,46 @@ function PrintPage() {
     return { qrColumn: null, topColumn: null, midColumn: null, botColumn: null }
   }, [search.columns])
 
+  // Get configuration values with defaults
+  const errorCorrection = search.errorCorrection ?? 'M'
+  const hGap = search.hGap ?? 2
+  const vGap = search.vGap ?? 2
+
+  // Retrieve CSV data from sessionStorage
+  const csvRows = useMemo(() => getStoredCsvData(), [])
+
+  // Calculate grid layout based on gap settings
+  const gridLayout = useMemo(
+    () => calculateGridLayout(hGap, vGap),
+    [hGap, vGap],
+  )
+
+  // Transform CSV rows into label data
+  const allLabels: LabelData[] = useMemo(() => {
+    if (!csvRows || !columns.qrColumn) return []
+
+    return csvRows.map((row, index) => ({
+      id: `label-${index}`,
+      qrContent: row[columns.qrColumn!] || '',
+      topText: columns.topColumn ? row[columns.topColumn] || '' : '',
+      midText: columns.midColumn ? row[columns.midColumn] || '' : '',
+      botText: columns.botColumn ? row[columns.botColumn] || '' : '',
+    }))
+  }, [csvRows, columns])
+
+  // Calculate number of pages needed
+  const pageCount = useMemo(() => {
+    if (allLabels.length === 0) return 1
+    return Math.ceil(allLabels.length / gridLayout.labelsPerPage)
+  }, [allLabels.length, gridLayout.labelsPerPage])
+
+  // Clear stored data after retrieval (cleanup)
+  useEffect(() => {
+    return () => {
+      clearStoredCsvData()
+    }
+  }, [])
+
   // Auto-trigger print dialog on mount
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -54,19 +127,82 @@ function PrintPage() {
     return () => clearTimeout(timer)
   }, [])
 
+  // If no data, show error message
+  if (!csvRows || csvRows.length === 0) {
+    return (
+      <main className="print-page">
+        <div className="a4-container flex items-center justify-center">
+          <div className="text-center">
+            <h2 className="text-xl font-semibold text-gray-700">No Data</h2>
+            <p className="mt-2 text-gray-500">
+              No CSV data available. Please upload a CSV file and try again.
+            </p>
+          </div>
+        </div>
+      </main>
+    )
+  }
+
+  // If columns not properly configured, show error
+  if (!columns.qrColumn) {
+    return (
+      <main className="print-page">
+        <div className="a4-container flex items-center justify-center">
+          <div className="text-center">
+            <h2 className="text-xl font-semibold text-gray-700">
+              Invalid Configuration
+            </h2>
+            <p className="mt-2 text-gray-500">
+              QR code column not configured. Please go back and map your
+              columns.
+            </p>
+          </div>
+        </div>
+      </main>
+    )
+  }
+
   return (
     <main className="print-page">
-      {/* A4 Container - 210mm x 297mm */}
-      <div className="a4-container">
-        <div className="print-layout">
-          <p className="text-center text-gray-500 py-20">
-            Print layout will be rendered here.
-          </p>
-          <p className="text-center text-sm text-gray-400">
-            QR Column: {columns.qrColumn || 'Not set'}
-          </p>
-        </div>
-      </div>
+      {/* Generate pages */}
+      {Array.from({ length: pageCount }, (_, pageIndex) => {
+        const pageLabels = getLabelsForPage(
+          allLabels,
+          pageIndex,
+          gridLayout.labelsPerPage,
+        )
+
+        return (
+          <div
+            key={pageIndex}
+            className="a4-container"
+            style={{
+              paddingTop: `${gridLayout.verticalMargin}mm`,
+              paddingBottom: `${gridLayout.verticalMargin}mm`,
+              paddingLeft: `${gridLayout.horizontalMargin}mm`,
+              paddingRight: `${gridLayout.horizontalMargin}mm`,
+            }}
+          >
+            <div
+              className="print-layout"
+              style={{
+                gridTemplateColumns: `repeat(${gridLayout.columns}, ${33}mm)`,
+                gridTemplateRows: `repeat(${gridLayout.rows}, ${15}mm)`,
+                columnGap: `${hGap}mm`,
+                rowGap: `${vGap}mm`,
+              }}
+            >
+              {pageLabels.map((label) => (
+                <Label
+                  key={label.id}
+                  data={label}
+                  errorCorrection={errorCorrection}
+                />
+              ))}
+            </div>
+          </div>
+        )
+      })}
     </main>
   )
 }

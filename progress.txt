@@ -3,6 +3,62 @@
 ## Session: 2026-04-18
 
 ### Tasks Completed
+- [x] Phase 5: Print Page Layout (all 7 tasks)
+  - Created `src/lib/labelCalculator.ts` with grid calculation logic
+    - `calculateGridLayout()` - calculates columns, rows, margins based on gap settings
+    - `calculatePageCount()` - determines number of pages needed
+    - `getLabelsForPage()` - slices label array for specific page
+    - Centers content on A4 page by calculating optimal margins
+  - Created `src/components/Label.tsx` for print layout rendering
+    - Uses exact mm units for print accuracy
+    - 12mm × 12mm QR code using etiket library
+    - 3 text lines positioned right of QR, all content centered
+    - Same styling as LabelPreview but optimized for print output
+  - Updated `src/routes/print.tsx` with full print layout implementation
+    - Reads CSV data from sessionStorage (avoids URL length limits)
+    - Transforms CSV rows into LabelData using column mapping
+    - Calculates grid layout with configurable gaps
+    - Renders multiple A4 pages when data exceeds single page capacity
+    - Applies page-specific margins to center content on each page
+    - Error states for missing data or invalid configuration
+    - Auto-cleanup of sessionStorage on unmount
+  - Updated `src/routes/index.tsx` to store CSV data before navigation
+    - Stores parsed CSV rows in sessionStorage before navigating to /print
+    - Respects `skipHeader` setting when storing data
+    - Clears data from storage after retrieval in print page
+
+### Decisions Made
+- Used sessionStorage to pass CSV data between pages (URL length limits prevent passing large CSVs via query params)
+- Grid calculation centers content on A4 page by computing optimal margins based on (page_size - total_content_size) / 2
+- Each page gets fresh margin calculations to ensure consistent centering
+- Page break logic creates multiple A4 containers when data exceeds single page capacity
+- Session data cleanup happens on component unmount to prevent stale data on subsequent print runs
+- Used gridTemplateColumns/gridTemplateRows with exact mm values for precise layout control
+
+### Blockers Encountered
+- Fixed TypeScript errors:
+  - `labelCalculator.ts`: Removed unused `maxColumns` and `maxRows` variables
+- All checks now pass successfully
+
+### Files Changed
+- `src/lib/labelCalculator.ts` - New file with grid calculation utilities
+- `src/components/Label.tsx` - New component for print label rendering
+- `src/routes/print.tsx` - Complete rewrite with full print layout functionality
+- `src/routes/index.tsx` - Added sessionStorage logic for CSV data persistence
+- `plan.md` - Marked Phase 5 tasks as complete
+- `progress.txt` - This file (updated with session log)
+
+### Verification
+- TypeScript type checking passes (`npx tsc --noEmit` - no errors)
+- Prettier formatting passes (all files formatted)
+- ESLint passes (no errors)
+- `pnpm run check` passes successfully
+
+---
+
+## Session: 2026-04-18
+
+### Tasks Completed
 - [x] Phase 4: Live Preview (all 5 tasks)
   - Created `src/components/LabelPreview.tsx` with comprehensive label preview functionality
     - Implements exact physical dimensions: 33mm × 15mm label box, 12mm × 12mm QR code

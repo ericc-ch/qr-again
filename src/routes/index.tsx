@@ -65,6 +65,11 @@ function App() {
   const handlePrint = useCallback(() => {
     if (!isMappingComplete || !parsedData) return
 
+    // Store CSV data in sessionStorage for the print page to access
+    // This avoids URL length limitations with large CSV files
+    const rowsToStore = skipHeader ? parsedData.rows.slice(1) : parsedData.rows
+    sessionStorage.setItem('qr-generator-csv-data', JSON.stringify(rowsToStore))
+
     const config: LabelConfig = {
       columns: columnMapping,
       skipHeader,
