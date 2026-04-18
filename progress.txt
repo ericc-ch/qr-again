@@ -104,3 +104,49 @@ Next: Begin working on first task.
 - Route tree regenerated successfully with `/print` route
 - Print route accessible at `/print` path
 - Print-specific CSS includes A4 dimensions and label box sizing
+
+---
+
+## Session: 2026-04-18
+
+### Tasks Completed
+- [x] Phase 1, Task 4: Create types/interfaces for CSV data and configuration state
+  - Created `src/types/index.ts` with comprehensive type definitions
+  - Types defined:
+    - `CsvRow` - Represents a single CSV row as key-value pairs
+    - `ParsedCsvData` - Complete parsed CSV with headers, rows, count
+    - `QrErrorCorrectionLevel` - Union type for 'L' | 'M' | 'Q' | 'H'
+    - `ColumnMapping` - Maps CSV columns to QR/top/mid/bot fields
+    - `LabelConfig` - Complete configuration state for label generation
+    - `DEFAULT_LABEL_CONFIG` - Default values constant
+    - `PrintSearchParams` - URL-serializable params for print route
+    - `LabelData` - Data for rendering a single label
+    - `LabelProps` / `LabelPreviewProps` - Component prop interfaces
+    - `GridLayout` - Calculated grid dimensions
+    - Constants: `A4_DIMENSIONS`, `LABEL_DIMENSIONS`, `QR_DIMENSIONS`
+  - Updated `src/routes/print.tsx` to use centralized types
+  - Implemented proper column mapping serialization/deserialization with useMemo
+
+### Decisions Made
+- Used `columns` as serialized JSON string in PrintSearchParams for clean URL serialization
+- Added comprehensive JSDoc comments for all types to document purpose and usage
+- Included constants for physical dimensions (A4, label, QR) in mm units as specified in PRD
+- Exported default configuration values as a constant for reuse across components
+- Used TypeScript union types for error correction levels to ensure type safety
+- Kept types in a single file for now since the application is small (can split later if needed)
+
+### Blockers Encountered
+- None (ESLint pre-existing issue continues but doesn't block development)
+
+### Files Changed
+- `src/types/index.ts` - New file with all type definitions
+- `src/routes/print.tsx` - Updated to import and use centralized types, implemented column parsing
+- `plan.md` - Marked Phase 1, Task 4 as complete
+- `progress.txt` - This file (updated with session log)
+
+### Verification
+- TypeScript type checking passes (`npx tsc --noEmit` - no errors)
+- Prettier formatting passes (all files formatted)
+- All types are properly exported and importable
+- Print route correctly deserializes column mapping from URL params
+

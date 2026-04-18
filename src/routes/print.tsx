@@ -1,17 +1,6 @@
 import { createFileRoute, useSearch } from '@tanstack/react-router'
-import { useEffect } from 'react'
-
-// Types for print route search params
-interface PrintSearchParams {
-  qrColumn?: string
-  topColumn?: string
-  midColumn?: string
-  botColumn?: string
-  skipHeader?: boolean
-  errorCorrection?: 'L' | 'M' | 'Q' | 'H'
-  hGap?: number
-  vGap?: number
-}
+import { useEffect, useMemo } from 'react'
+import type { PrintSearchParams, ColumnMapping } from '../types'
 
 export const Route = createFileRoute('/print')({
   component: PrintPage,
@@ -19,6 +8,23 @@ export const Route = createFileRoute('/print')({
 
 function PrintPage() {
   const search = useSearch({ from: '/print' }) as PrintSearchParams
+
+  // Parse column mapping from serialized JSON
+  const columns: ColumnMapping = useMemo(() => {
+    if (search.columns) {
+      try {
+        return JSON.parse(search.columns) as ColumnMapping
+      } catch {
+        return {
+          qrColumn: null,
+          topColumn: null,
+          midColumn: null,
+          botColumn: null,
+        }
+      }
+    }
+    return { qrColumn: null, topColumn: null, midColumn: null, botColumn: null }
+  }, [search.columns])
 
   // Auto-trigger print dialog on mount
   useEffect(() => {
@@ -37,7 +43,7 @@ function PrintPage() {
             Print layout will be rendered here.
           </p>
           <p className="text-center text-sm text-gray-400">
-            QR Column: {search.qrColumn || 'Not set'}
+            QR Column: {columns.qrColumn || 'Not set'}
           </p>
         </div>
       </div>

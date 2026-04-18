@@ -125,7 +125,7 @@
 - [x] Install dependencies: `papaparse` and its TypeScript types
 - [x] Add Swiss 721 BT font file to project and configure `@font-face` in CSS
 - [x] Set up `/print` route file (`src/routes/print.tsx`)
-- [ ] Create types/interfaces for CSV data and configuration state
+- [x] Create types/interfaces for CSV data and configuration state
 
 ### Phase 2: CSV Upload & Parsing
 
