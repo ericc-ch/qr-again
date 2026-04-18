@@ -159,13 +159,13 @@ function App() {
             CSV Preview
           </h2>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="text-sm">
               <thead>
                 <tr className="border-b border-[var(--line)]">
                   {parsedData.headers.map((header) => (
                     <th
                       key={header}
-                      className="px-3 py-2 text-left font-semibold text-[var(--sea-ink)]"
+                      className="whitespace-nowrap px-3 py-2 text-left font-semibold text-[var(--sea-ink)]"
                     >
                       {header}
                     </th>
@@ -181,7 +181,7 @@ function App() {
                     {parsedData.headers.map((header) => (
                       <td
                         key={header}
-                        className="px-3 py-2 text-[var(--sea-ink-soft)]"
+                        className="whitespace-nowrap px-3 py-2 text-[var(--sea-ink-soft)]"
                       >
                         {row[header] || (
                           <span className="italic text-gray-400">empty</span>
