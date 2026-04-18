@@ -136,10 +136,10 @@
 
 ### Phase 3: Column Mapping UI
 
-- [ ] Build column selector dropdowns (4 selects: QR, top, mid, bottom)
-- [ ] Populate dropdowns with CSV column names (from header row or auto-generated)
-- [ ] Add "Skip header row" toggle checkbox
-- [ ] Disable print button until all 4 columns are mapped
+- [x] Build column selector dropdowns (4 selects: QR, top, mid, bottom)
+- [x] Populate dropdowns with CSV column names (from header row or auto-generated)
+- [x] Add "Skip header row" toggle checkbox
+- [x] Disable print button until all 4 columns are mapped
 
 ### Phase 4: Live Preview
 

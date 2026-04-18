@@ -1,15 +1,24 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { useState, useCallback } from 'react'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { useState, useCallback, useMemo } from 'react'
 import CsvUpload from '../components/CsvUpload'
+import ColumnMapper from '../components/ColumnMapper'
 import { parseCsvFile, getCsvErrorMessage } from '../lib/csvParser'
-import type { ParsedCsvData } from '../types'
+import type { ParsedCsvData, ColumnMapping, LabelConfig } from '../types'
 
 export const Route = createFileRoute('/')({ component: App })
 
 function App() {
+  const navigate = useNavigate()
   const [parsedData, setParsedData] = useState<ParsedCsvData | null>(null)
   const [isParsing, setIsParsing] = useState(false)
   const [parseError, setParseError] = useState<string | null>(null)
+  const [columnMapping, setColumnMapping] = useState<ColumnMapping>({
+    qrColumn: null,
+    topColumn: null,
+    midColumn: null,
+    botColumn: null,
+  })
+  const [skipHeader, setSkipHeader] = useState(true)
 
   const handleFileSelect = useCallback(async (file: File) => {
     setIsParsing(true)
@@ -31,6 +40,38 @@ function App() {
     setParseError(error)
     setParsedData(null)
   }, [])
+
+  const isMappingComplete = useMemo(() => {
+    return (
+      columnMapping.qrColumn &&
+      columnMapping.topColumn &&
+      columnMapping.midColumn &&
+      columnMapping.botColumn
+    )
+  }, [columnMapping])
+
+  const handlePrint = useCallback(() => {
+    if (!isMappingComplete || !parsedData) return
+
+    const config: LabelConfig = {
+      columns: columnMapping,
+      skipHeader,
+      errorCorrection: 'M',
+      hGap: 2,
+      vGap: 2,
+    }
+
+    navigate({
+      to: '/print',
+      search: {
+        columns: JSON.stringify(config.columns),
+        skipHeader: config.skipHeader,
+        errorCorrection: config.errorCorrection,
+        hGap: config.hGap,
+        vGap: config.vGap,
+      },
+    })
+  }, [columnMapping, skipHeader, isMappingComplete, parsedData, navigate])
 
   return (
     <main className="page-wrap px-4 pb-8 pt-14">
@@ -126,6 +167,35 @@ function App() {
                 ... and {parsedData.rows.length - 5} more rows
               </p>
             )}
+          </div>
+        </section>
+      )}
+
+      {parsedData && (
+        <section className="island-shell mt-8 rounded-2xl p-6">
+          <h2 className="mb-4 text-lg font-semibold text-[var(--sea-ink)]">
+            Column Mapping
+          </h2>
+          <ColumnMapper
+            headers={parsedData.headers}
+            mapping={columnMapping}
+            skipHeader={skipHeader}
+            onMappingChange={setColumnMapping}
+            onSkipHeaderChange={setSkipHeader}
+          />
+
+          <div className="mt-6 border-t border-[var(--line)] pt-6">
+            <button
+              onClick={handlePrint}
+              disabled={!isMappingComplete}
+              className={`inline-flex items-center justify-center rounded-lg px-6 py-2.5 font-medium transition-all ${
+                isMappingComplete
+                  ? 'bg-[var(--lagoon-deep)] text-white hover:bg-[var(--lagoon-mid)]'
+                  : 'cursor-not-allowed bg-[var(--chip-bg)] text-[var(--sea-ink-soft)]'
+              }`}
+            >
+              Open Print Page
+            </button>
           </div>
         </section>
       )}
