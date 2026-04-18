@@ -12,7 +12,7 @@ interface LabelProps {
  *
  * Renders a single QR code label with exact physical dimensions:
  * - Label box: 33mm × 15mm (landscape)
- * - QR code: 12mm × 12mm
+ * - QR code: fills 100% height (15mm × 15mm)
  * - 3 text lines positioned to the right of the QR code
  * - All content centered within the label box
  *
@@ -29,12 +29,15 @@ export function Label({ data, errorCorrection = 'M' }: LabelProps) {
   return (
     <div className="label-box">
       <div className="label-content">
-        {/* QR Code - 12mm × 12mm */}
+        {/* QR Code - fills 100% height */}
         <div className="label-qr">
           {isLoading ? (
             <div className="h-full w-full animate-pulse bg-gray-200" />
           ) : qrSvg ? (
-            <div dangerouslySetInnerHTML={{ __html: qrSvg }} />
+            <div
+              className="h-full w-full"
+              dangerouslySetInnerHTML={{ __html: qrSvg }}
+            />
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-gray-100 text-xs text-gray-400">
               No QR

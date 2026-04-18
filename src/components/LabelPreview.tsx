@@ -9,7 +9,6 @@ const MM_TO_PX = 3.779527559
 // Physical dimensions
 const LABEL_WIDTH_MM = 33
 const LABEL_HEIGHT_MM = 15
-const QR_SIZE_MM = 12
 
 interface LabelPreviewComponentProps {
   row: CsvRow
@@ -45,7 +44,6 @@ export function LabelPreview({
 
   const labelWidthPx = LABEL_WIDTH_MM * MM_TO_PX
   const labelHeightPx = LABEL_HEIGHT_MM * MM_TO_PX
-  const qrSizePx = QR_SIZE_MM * MM_TO_PX
 
   return (
     <div
@@ -56,18 +54,15 @@ export function LabelPreview({
       }}
     >
       <div className="flex h-full w-full items-center justify-center gap-1 px-1">
-        {/* QR Code */}
-        <div
-          className="flex-shrink-0"
-          style={{
-            width: `${qrSizePx}px`,
-            height: `${qrSizePx}px`,
-          }}
-        >
+        {/* QR Code - fills 100% height, square aspect ratio */}
+        <div className="h-full flex-shrink-0">
           {isLoading ? (
             <div className="h-full w-full animate-pulse rounded bg-gray-200" />
           ) : qrSvg ? (
-            <div dangerouslySetInnerHTML={{ __html: qrSvg }} />
+            <div
+              className="h-full w-full flex items-center justify-center"
+              dangerouslySetInnerHTML={{ __html: qrSvg }}
+            />
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-gray-100 text-xs text-gray-400">
               No QR
