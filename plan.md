@@ -5,6 +5,7 @@
 **Context:** Users need to generate multiple QR code labels from CSV data for physical asset tagging, inventory management, or product labeling. Current solutions often require manual creation or expensive software.
 
 **User Pain Points:**
+
 - Manually creating QR codes one by one is time-consuming
 - Existing tools don't offer print-ready output with precise physical dimensions
 - No easy way to map CSV columns to label fields
@@ -15,12 +16,14 @@
 ## 2. Success Criteria & End State
 
 **Success looks like:**
+
 - User uploads a CSV file and within seconds sees a preview of their labels
 - One click to open a print-ready page with pixel-perfect A4 layout
 - Labels print correctly with real-world measurements (mm)
 - Clean, professional appearance matching the provided design reference (QR left, 3 text lines right, all content centered within label)
 
 **Key User Stories:**
+
 1. As a warehouse manager, I want to upload a CSV of asset IDs and print QR labels that I can stick on equipment
 2. As an event organizer, I want to generate name badges with QR codes from a guest list
 3. As a small business owner, I want to create product labels with QR codes linking to product pages
@@ -28,6 +31,7 @@
 ## 3. Scope, Constraints & Risks
 
 **In Scope:**
+
 - CSV upload and parsing (comma-delimited only)
 - Column mapping UI (QR content, top/mid/bottom labels)
 - Header skip toggle
@@ -43,6 +47,7 @@
 - Swiss 721 BT font (user-provided during implementation)
 
 **Out of Scope:**
+
 - Multiple paper sizes
 - Label size customization
 - Avery/label sheet templates
@@ -54,11 +59,13 @@
 - Portrait orientation
 
 **Technical Constraints:**
+
 - Must use real-world units (mm) for print accuracy
 - Print page must use `@media print` CSS for browser print dialog compatibility
 - QR generation must happen client-side for privacy (no server upload of CSV data)
 
 **Risks & Mitigation:**
+
 - **Font loading issues:** Ensure Swiss 721 BT is properly loaded via `@font-face` before print
 - **Print scaling issues:** Force exact dimensions with `box-sizing: border-box` and mm units
 - **CSV parsing edge cases:** Use a robust parser like `papaparse`
@@ -66,6 +73,7 @@
 ## 4. High Level Implementation Strategy
 
 **Architecture Overview:**
+
 ```
 ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
 │   Main Page     │────▶│   Preview       │────▶│   Print Page    │
@@ -79,6 +87,7 @@
 ```
 
 **Key Technical Decisions:**
+
 1. **QR Library:** Use `etiket` from `.references/` (zero-dependency, supports mm units, SVG output)
 2. **CSV Parsing:** Use `papaparse` for robust CSV handling
 3. **State Management:** React state (no persistence needed)
@@ -87,6 +96,7 @@
 6. **Font:** Load Swiss 721 BT via `@font-face` in CSS
 
 **Data Flow:**
+
 1. User uploads CSV → parsed to array of objects
 2. User maps columns → store mapping in state
 3. Preview renders using first row + column mapping
@@ -95,6 +105,7 @@
 6. Print page auto-triggers browser print dialog on mount
 
 **Calculation for Grid Layout:**
+
 - A4: 210mm × 297mm
 - Box: 33mm × 15mm (landscape, **fixed**)
 - Margins: calculated to center content on A4 (optional nice-to-have)
@@ -102,6 +113,7 @@
 - Rows = floor((297mm - 2×margin) / (15mm + vGap))
 
 **Label Content Centering (Critical):**
+
 - Each 33mm × 15mm label must have its content (QR + 3 text lines) centered both vertically and horizontally
 - QR sits on the left side, text lines stacked on the right
 - The entire content block (QR + text combined) is centered within the 33mm × 15mm box
@@ -109,24 +121,28 @@
 ## 5. Implementation Roadmap
 
 ### Phase 1: Core Infrastructure
-- [ ] Install dependencies: `papaparse` and its TypeScript types
+
+- [x] Install dependencies: `papaparse` and its TypeScript types
 - [ ] Add Swiss 721 BT font file to project and configure `@font-face` in CSS
 - [ ] Set up `/print` route file (`src/routes/print.tsx`)
 - [ ] Create types/interfaces for CSV data and configuration state
 
 ### Phase 2: CSV Upload & Parsing
+
 - [ ] Create file upload component with drag-and-drop support
 - [ ] Implement CSV parsing with `papaparse` (comma delimiter only)
 - [ ] Store parsed data in component state (array of objects)
 - [ ] Handle parsing errors with user-friendly messages
 
 ### Phase 3: Column Mapping UI
+
 - [ ] Build column selector dropdowns (4 selects: QR, top, mid, bottom)
 - [ ] Populate dropdowns with CSV column names (from header row or auto-generated)
 - [ ] Add "Skip header row" toggle checkbox
 - [ ] Disable print button until all 4 columns are mapped
 
 ### Phase 4: Live Preview
+
 - [ ] Create `LabelPreview` component that accepts one row of data and column mapping
 - [ ] Implement QR code generation using `etiket` (`qrcode()` with `unit: 'mm'`)
 - [ ] Style the preview to match exact design: 33mm×15mm box, 12mm QR on left, 3 text lines right
@@ -134,6 +150,7 @@
 - [ ] Use first data row (or second if skipping header) for preview
 
 ### Phase 5: Print Page Layout
+
 - [ ] Create A4 container element (210mm × 297mm) with proper `@media print` CSS
 - [ ] Implement grid calculation logic for columns/rows based on gap settings
 - [ ] Build `Label` component for consistent rendering (reuse preview styles)
@@ -143,12 +160,14 @@
 - [ ] Auto-trigger `window.print()` on page mount with 500ms delay
 
 ### Phase 6: Configuration Panel
+
 - [ ] Add error correction level dropdown (L, M, Q, H) — default M
 - [ ] Add horizontal gap input (mm) — default 2mm
 - [ ] Add vertical gap input (mm) — default 2mm
 - [ ] Add "Open Print Page" button that navigates to `/print` with state
 
 ### Phase 7: Polish & Testing
+
 - [ ] Test print output with browser print preview (Chrome, Firefox, Safari)
 - [ ] Verify mm-to-pixel conversion is accurate at 96 DPI
 - [ ] Test with various CSV sizes (10 rows, 100 rows, 1000 rows)
@@ -159,6 +178,7 @@
 ## 6. UI/UX Specifications
 
 **Main Page Layout:**
+
 ```
 ┌─────────────────────────────────────────┐
 │  HEADER                                 │
@@ -190,6 +210,7 @@
 ```
 
 **Print Page Layout:**
+
 ```
 ┌────────────────────────────────────────┐ ◀── A4: 210mm × 297mm
 │ ┌────┐  ┌────┐  ┌────┐  ┌────┐  ┌────┐│
@@ -203,6 +224,7 @@
 ```
 
 **Label Component Detail (33mm × 15mm landscape, content centered):**
+
 ```
 ┌─────────────────────────────────┐
 │                                 │
