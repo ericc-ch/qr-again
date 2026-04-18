@@ -437,10 +437,10 @@ a {
   padding: 1mm;
 }
 
-/* QR code in label - 12mm × 12mm */
+/* QR code in label - fills 100% height, maintains square aspect ratio */
 .label-qr {
-  width: 12mm;
-  height: 12mm;
+  height: 100%;
+  aspect-ratio: 1 / 1;
   flex-shrink: 0;
 }
 
@@ -460,7 +460,14 @@ a {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 18mm;
+  max-width: 16mm;
+}
+
+/* QR SVG should fill its container */
+.label-qr svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* ============================================
