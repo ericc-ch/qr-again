@@ -143,11 +143,11 @@
 
 ### Phase 4: Live Preview
 
-- [ ] Create `LabelPreview` component that accepts one row of data and column mapping
-- [ ] Implement QR code generation using `etiket` (`qrcode()` with `unit: 'mm'`)
-- [ ] Style the preview to match exact design: 33mm×15mm box, 12mm QR on left, 3 text lines right
-- [ ] **Implement content centering within label box** (flexbox/grid with `justify-center items-center`)
-- [ ] Use first data row (or second if skipping header) for preview
+- [x] Create `LabelPreview` component that accepts one row of data and column mapping
+- [x] Implement QR code generation using `etiket` (`qrcode()` with `unit: 'mm'`)
+- [x] Style the preview to match exact design: 33mm×15mm box, 12mm QR on left, 3 text lines right
+- [x] **Implement content centering within label box** (flexbox/grid with `justify-center items-center`)
+- [x] Use first data row (or second if skipping header) for preview
 
 ### Phase 5: Print Page Layout
 

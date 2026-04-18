@@ -2,8 +2,14 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState, useCallback, useMemo } from 'react'
 import CsvUpload from '../components/CsvUpload'
 import ColumnMapper from '../components/ColumnMapper'
+import LabelPreview from '../components/LabelPreview'
 import { parseCsvFile, getCsvErrorMessage } from '../lib/csvParser'
-import type { ParsedCsvData, ColumnMapping, LabelConfig } from '../types'
+import type {
+  ParsedCsvData,
+  ColumnMapping,
+  LabelConfig,
+  CsvRow,
+} from '../types'
 
 export const Route = createFileRoute('/')({ component: App })
 
@@ -49,6 +55,12 @@ function App() {
       columnMapping.botColumn
     )
   }, [columnMapping])
+
+  const previewRow = useMemo<CsvRow | null>(() => {
+    if (!parsedData || parsedData.rows.length === 0) return null
+    const rowIndex = skipHeader && parsedData.hasHeader ? 0 : 0
+    return parsedData.rows[rowIndex] || null
+  }, [parsedData, skipHeader])
 
   const handlePrint = useCallback(() => {
     if (!isMappingComplete || !parsedData) return
@@ -183,6 +195,24 @@ function App() {
             onMappingChange={setColumnMapping}
             onSkipHeaderChange={setSkipHeader}
           />
+
+          {isMappingComplete && previewRow && (
+            <div className="mt-6 border-t border-[var(--line)] pt-6">
+              <h3 className="mb-3 text-sm font-semibold text-[var(--sea-ink)]">
+                Label Preview
+              </h3>
+              <div className="flex justify-center rounded-lg bg-gray-50 p-4">
+                <LabelPreview
+                  row={previewRow}
+                  mapping={columnMapping}
+                  errorCorrection="M"
+                />
+              </div>
+              <p className="mt-2 text-center text-xs text-[var(--sea-ink-soft)]">
+                Preview using first data row
+              </p>
+            </div>
+          )}
 
           <div className="mt-6 border-t border-[var(--line)] pt-6">
             <button

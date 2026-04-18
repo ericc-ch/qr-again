@@ -1,15 +1,28 @@
 import { createFileRoute, useSearch } from '@tanstack/react-router'
 import { useEffect, useMemo } from 'react'
-import type { ColumnMapping } from '../types'
+import type { ColumnMapping, QrErrorCorrectionLevel } from '../types'
 
 interface PrintSearchParams {
   columns?: string
+  skipHeader?: boolean
+  errorCorrection?: QrErrorCorrectionLevel
+  hGap?: number
+  vGap?: number
 }
 
 export const Route = createFileRoute('/print')({
   component: PrintPage,
   validateSearch: (search: Record<string, unknown>): PrintSearchParams => ({
     columns: typeof search.columns === 'string' ? search.columns : undefined,
+    skipHeader:
+      typeof search.skipHeader === 'boolean' ? search.skipHeader : undefined,
+    errorCorrection: ['L', 'M', 'Q', 'H'].includes(
+      search.errorCorrection as string,
+    )
+      ? (search.errorCorrection as QrErrorCorrectionLevel)
+      : undefined,
+    hGap: typeof search.hGap === 'number' ? search.hGap : undefined,
+    vGap: typeof search.vGap === 'number' ? search.vGap : undefined,
   }),
 })
 

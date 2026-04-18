@@ -3,6 +3,58 @@
 ## Session: 2026-04-18
 
 ### Tasks Completed
+- [x] Phase 4: Live Preview (all 5 tasks)
+  - Created `src/components/LabelPreview.tsx` with comprehensive label preview functionality
+    - Implements exact physical dimensions: 33mm × 15mm label box, 12mm × 12mm QR code
+    - Uses `etiket` library for QR generation with `unit: 'mm'` for print accuracy
+    - QR code positioned on left, 3 text lines stacked on right
+    - Content centered both vertically and horizontally using flexbox (`items-center justify-center`)
+    - Converts mm to pixels at 96 DPI (CSS standard) for screen preview
+    - Uses Swiss 721 BT font for text rendering
+    - Handles empty/QR content gracefully with placeholder
+    - Error correction level passed as prop (default 'M')
+  - Updated `src/routes/index.tsx` to integrate LabelPreview
+    - Added `previewRow` computed value using useMemo
+    - Considers `skipHeader` when selecting preview row
+    - Shows preview section only when mapping is complete
+    - Added visual container with gray background for preview contrast
+    - Added descriptive text below preview
+  - Updated `src/routes/print.tsx` to fix search param validation
+    - Extended `PrintSearchParams` interface to include all config options
+    - Added validation for `skipHeader`, `errorCorrection`, `hGap`, `vGap`
+    - Fixes TypeScript error when navigating with full configuration
+
+### Decisions Made
+- Used CSS px units derived from mm (× 3.779527559) for screen preview accuracy
+- Set QR margin to 0 to maximize code area within the 12mm space
+- Used `dangerouslySetInnerHTML` for SVG injection from etiket (safe since content is self-generated)
+- Chose 8px font size for preview text to fit 3 lines within 15mm height
+- Used non-breaking space (\u00A0) for empty text lines to maintain layout consistency
+- Placed preview section between ColumnMapper and Print button for visual flow
+
+### Blockers Encountered
+- Fixed TypeScript errors:
+  - `LabelPreview.tsx`: Removed unused `LabelPreviewProps` import
+  - `print.tsx`: Extended search param validation to include all `LabelConfig` fields
+
+### Files Changed
+- `src/components/LabelPreview.tsx` - New file with label preview component using etiket
+- `src/routes/index.tsx` - Integrated LabelPreview, added preview row logic
+- `src/routes/print.tsx` - Extended search param validation interface
+- `plan.md` - Marked Phase 4 tasks as complete
+- `progress.txt` - This file (updated with session log)
+
+### Verification
+- TypeScript type checking passes (`npx tsc --noEmit` - no errors)
+- Prettier formatting passes (all files formatted)
+- ESLint passes (no errors)
+- `pnpm run check` passes successfully
+
+---
+
+## Session: 2026-04-18
+
+### Tasks Completed
 - [x] Phase 2, Tasks 2-4: Implement CSV parsing with `papaparse`, store parsed data in state, handle parsing errors
   - Created `src/lib/csvParser.ts` with comprehensive CSV parsing functionality
     - Uses `papaparse` with comma delimiter only (as per PRD)
@@ -280,4 +332,3 @@ Next: Begin working on first task.
 - Prettier formatting passes (all files formatted)
 - All types are properly exported and importable
 - Print route correctly deserializes column mapping from URL params
-
